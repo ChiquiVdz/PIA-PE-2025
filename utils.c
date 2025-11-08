@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <time.h>
 #include "utils.h"
 
 int menu()
@@ -15,4 +16,18 @@ int menu()
 	scanf("%d", &opcion);
 	while(getchar()!='\n');
 	return opcion;
+}
+
+void obtenerFechaActual(char *fecha) 
+{
+    time_t t = time(NULL);
+    struct tm *tm_info = localtime(&t);
+    strftime(fecha, 11, "%d/%m/%Y", tm_info);
+}
+
+void obtenerHoraActual(char *hora)
+{
+    time_t t = time(NULL);
+    struct tm *tm_info = localtime(&t);
+    strftime(hora, 6, "%H:%M", tm_info);
 }

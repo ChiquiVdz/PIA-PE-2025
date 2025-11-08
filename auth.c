@@ -9,7 +9,7 @@ void usuarioDefault()
     if (f == NULL)
     {
         f = fopen("usuarios.dat", "wb");
-        User admin = {1, "admin", "1234"};
+        User admin = {"admin", "1234"};
         fwrite(&admin, sizeof(User), 1, f);
         fclose(f);
         printf("Usuario por defecto creado: admin / 1234\n\n");
@@ -45,10 +45,10 @@ int verificarUsuario(const char *username, const char *password)
 int inicioSesion()
 {
     usuarioDefault();
-
+    
+	int intentos = 3;
     char username[32];
     char password[32];
-    int intentos = 3;
 
     while (intentos > 0)
     {
@@ -58,19 +58,19 @@ int inicioSesion()
         fgets(username, sizeof(username), stdin);
         username[strcspn(username, "\n")] = 0;
 
-        printf("Contraseña: ");
+        printf("Contrasena: ");
         fgets(password, sizeof(password), stdin);
         password[strcspn(password, "\n")] = 0;
 
         if (verificarUsuario(username, password))
         {
-            printf("\nAcceso concedido. ¡Bienvenido, %s!\n\n", username);
+            printf("\nAcceso concedido. Bienvenido, %s!\n\n", username);
             return 1;
         }
         else
         {
             intentos--;
-            printf("\nError: usuario o contraseña incorrectos.\n");
+            printf("\nError: usuario o contrasena incorrectos.\n");
             if (intentos > 0)
                 printf("Intentos restantes: %d\n\n", intentos);
         }
